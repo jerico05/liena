@@ -19,3 +19,5 @@ services:
         value: production
       - key: TRUST_PROXY_HOPS
         value: "1"
+      - key: COOKIE_SAME_SITE
+        value: none

@@ -9,6 +9,13 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# Même origine que la SPA → cookies admin (évite le blocage 3rd-party vers Render).
+[[redirects]]
+  from = "/api/v1/*"
+  to = "https://liena.onrender.com/api/v1/:splat"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/*"
   to = "/index.html"

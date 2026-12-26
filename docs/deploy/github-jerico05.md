@@ -34,7 +34,7 @@ node scripts/fix-netlify-admin-site.mjs
 node scripts/netlify-trigger-build.mjs
 ```
 
-Variable d’environnement de build : **`VITE_API_URL`** = `https://liena.onrender.com/api/v1`
+Variable d’environnement de build : **`VITE_API_URL`** = **`/api/v1`** (réécriture dans `apps/admin/netlify.toml` vers Render — cookies admin sur le même domaine).
 
 ## Render — variables critiques
 

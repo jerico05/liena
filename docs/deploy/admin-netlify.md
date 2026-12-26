@@ -42,7 +42,7 @@ Vérifier : depuis le navigateur, ouvrir
 
 | Variable | Exemple |
 |----------|---------|
-| `VITE_API_URL` | `https://liena-backend.netlify.app/api/v1` |
+| `VITE_API_URL` | **`/api/v1`** (proxy Netlify → Render, même origine) ou `https://VOTRE-API.onrender.com/api/v1` |
 
 Sans slash final après `v1`. **Injectée au build Vite** : toute modification exige un **nouveau build + deploy** (Clear cache).
 
@@ -72,5 +72,5 @@ L’admin utilise `cssMinify: "esbuild"` pour éviter les binaires `lightningcss
 
 - Backend : `https://liena-backend.netlify.app`
 - Admin : `https://liena-admin.netlify.app`
-- `VITE_API_URL` : `https://liena-backend.netlify.app/api/v1`
+- `VITE_API_URL` : `/api/v1` (recommandé) ou `https://liena.onrender.com/api/v1`
 - `CORS_ORIGIN` : `https://liena-admin.netlify.app`

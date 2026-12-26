@@ -108,11 +108,26 @@ export function parseEnvironment(environment: NodeJS.ProcessEnv = process.env): 
       "Production requires SERVICE_ED25519_PRIVATE_KEY (PEM files are not deployed on Render/Netlify).",
     );
   }
+  const cookieSameSite = resolveCookieSameSite(data);
   return Object.freeze({
     ...data,
+    COOKIE_SAME_SITE: cookieSameSite,
     servicePrivateKey,
     servicePublicKey,
   });
+}
+
+/** Admin SPA et API sur des origines différentes → cookies cross-site (Secure + SameSite=None). */
+function resolveCookieSameSite(values: z.infer<typeof environmentSchema>): "lax" | "strict" | "none" {
+  if (values.COOKIE_SAME_SITE !== "lax") return values.COOKIE_SAME_SITE;
+  try {
+    const corsOrigin = new URL(values.CORS_ORIGIN).origin;
+    const appOrigin = new URL(values.APP_URL).origin;
+    if (corsOrigin !== appOrigin) return "none";
+  } catch {
+    /* invalid URL already blocked by zod */
+  }
+  return "lax";
 }
 
 export const config = parseEnvironment();
