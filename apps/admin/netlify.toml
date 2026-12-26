@@ -1,9 +1,10 @@
-# Site Netlify « adminliena » — package_path = apps/admin
+# Site Netlify « adminliena »
 # Repo : https://github.com/jerico05/liena (branche bacula)
+# Déclarer ce chemin dans l’UI : Configuration file → apps/admin/netlify.toml
 
 [build]
-  command = "cd ../.. && npm run build:netlify-admin"
-  publish = "dist"
+  command = "npm run build:netlify-admin"
+  publish = "apps/admin/dist"
 
 [build.environment]
   NODE_VERSION = "22"
