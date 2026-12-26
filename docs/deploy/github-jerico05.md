@@ -22,10 +22,17 @@ Dans l’UI du site **adminliena** :
 
 | Champ | Valeur |
 |-------|--------|
-| **Configuration file** | `netlify/admin.toml` |
-| **Build command** | (défini dans le TOML) `npm run build:netlify-admin` |
+| **Configuration file** | `apps/admin/netlify.toml` |
+| **Build command** | `npm run build:netlify-admin` (racine du dépôt) |
 | **Publish directory** | `apps/admin/dist` |
 | **Functions directory** | `netlify/admin-no-functions` |
+
+Si l’UI Netlify a été mal configurée (build en erreur, `functions_dir` pointant vers un fichier), réappliquer les réglages avec :
+
+```bash
+node scripts/fix-netlify-admin-site.mjs
+node scripts/netlify-trigger-build.mjs
+```
 
 Variable d’environnement de build : **`VITE_API_URL`** = `https://liena.onrender.com/api/v1`
 
