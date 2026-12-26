@@ -3,7 +3,7 @@
 ```
 ┌─────────────────────────────┐     HTTPS      ┌─────────────────────────────┐
 │  Netlify — Admin            │ ──────────────►│  Render — Web Service       │
-│  liena-admin.netlify.app    │  /api/v1/admin │  liena-api.onrender.com     │
+│  adminliena.netlify.app     │  /api/v1/admin │  liena.onrender.com         │
 │  SPA React (Vite)           │                │  Express + assets + Yeria   │
 └─────────────────────────────┘                └─────────────────────────────┘
          │                                                  │
@@ -45,8 +45,8 @@ Rassemblez ces éléments **avant** de configurer Render et Netlify. **Ne les co
 
 | Nom | Exemple | Où |
 |-----|---------|-----|
-| **URL API Render** | `https://liena-api.onrender.com` | Render `APP_URL`, `PUBLIC_API_URL`, console Yeria |
-| **URL admin Netlify** | `https://liena-admin.netlify.app` | Netlify `VITE_API_URL` (base API), Render `CORS_ORIGIN` |
+| **URL API Render** | `https://liena.onrender.com` | Render `APP_URL`, `PUBLIC_API_URL`, console Yeria |
+| **URL admin Netlify** | `https://adminliena.netlify.app` | Netlify `VITE_API_URL` (base API), Render `CORS_ORIGIN` |
 
 ### 4. Yeria (console [yeria.app/providers](https://yeria.app/providers))
 
