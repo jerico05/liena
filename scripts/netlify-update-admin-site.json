@@ -1,0 +1,1 @@
+{"site_id":"cca88477-d05d-4c25-b9f3-cc6dd6f57303","build_settings":{"cmd":"npm run build:netlify-admin","dir":"apps/admin/dist","functions_dir":"netlify/admin-no-functions","configuration_file_path":"netlify/admin.toml","package_path":"","repo_branch":"bacula"}}

@@ -1,0 +1,17 @@
+# Site Netlify « adminliena » — package_path = apps/admin
+# Repo : https://github.com/jerico05/liena (branche bacula)
+
+[build]
+  command = "cd ../.. && npm run build:netlify-admin"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "../../netlify/admin-no-functions"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -30,8 +30,8 @@ Rassemblez ces éléments **avant** de configurer Render et Netlify. **Ne les co
 
 | Élément | Détail |
 |---------|--------|
-| Remote | URL GitHub / GitLab / Bitbucket connectable par Render **et** Netlify |
-| Branche de prod | ex. `main` ou `bacula` (la même sur les deux plateformes) |
+| Remote | **`https://github.com/jerico05/liena`** (remote git `jerico`) |
+| Branche de prod | **`bacula`** (Render + Netlify `adminliena`) |
 
 ### 2. Base Neon (PostgreSQL)
 

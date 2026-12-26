@@ -9,7 +9,7 @@ services:
     name: liena-api
     runtime: node
     plan: free
-    branch: main
+    branch: bacula
     buildCommand: npm install && npm run build:render
     startCommand: npm run start --workspace @liena/api
     healthCheckPath: /health
