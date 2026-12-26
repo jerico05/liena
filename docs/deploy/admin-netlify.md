@@ -1,8 +1,19 @@
 # Redéployer l’admin (connexion à l’API)
 
-L’admin et l’API sont **deux sites Netlify distincts**. L’admin appelle l’API en cross-origin avec cookies — les deux côtés doivent être alignés.
+L’admin Netlify appelle l’API en cross-origin avec cookies. **API recommandée sur Render** : voir [render-netlify.md](./render-netlify.md).
 
-## 1. Site **backend** (`liena-backend.netlify.app` ou équivalent)
+## 1. API **Render** (backend)
+
+| Variable sur **Render** | Valeur |
+|-------------------------|--------|
+| `PUBLIC_API_URL` / `APP_URL` | `https://VOTRE-SERVICE.onrender.com` |
+| `CORS_ORIGIN` | **`https://VOTRE-ADMIN.netlify.app`** (origine seule, **sans** `/` final) |
+| `COOKIE_SAME_SITE` | `none` |
+| (+ Neon, Yeria, Cloudinary, PEM — liste complète dans [render-netlify.md](./render-netlify.md)) |
+
+Vérifier : `https://VOTRE-SERVICE.onrender.com/api/v1/admin/csrf` → JSON avec `csrfToken`.
+
+## 1bis. (Legacy) Site **backend Netlify**
 
 Variables **obligatoires** (déjà en place pour Yeria + Neon) :
 

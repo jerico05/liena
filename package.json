@@ -35,6 +35,7 @@
     "test": "npm run db:validate && npm run test:unit --workspace @liena/api",
     "test:unit": "npm run test:unit --workspace @liena/api",
     "test:db": "node scripts/test-database.mjs",
+    "audit:routes": "node --import tsx scripts/audit-liena-routes.mjs",
     "icons:png": "node scripts/convert-icons.mjs"
   },
   "overrides": {

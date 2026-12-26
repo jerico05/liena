@@ -105,7 +105,7 @@ export function parseEnvironment(environment: NodeJS.ProcessEnv = process.env): 
   });
   if (data.NODE_ENV === "production" && !servicePrivateKey) {
     throw new Error(
-      "Production requires SERVICE_ED25519_PRIVATE_KEY on Netlify (PEM files are not deployed).",
+      "Production requires SERVICE_ED25519_PRIVATE_KEY (PEM files are not deployed on Render/Netlify).",
     );
   }
   return Object.freeze({

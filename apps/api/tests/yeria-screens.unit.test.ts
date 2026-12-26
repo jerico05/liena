@@ -24,6 +24,10 @@ const paths = [
   "/cat-1",
   "/cat-8",
   "/cat-3/service-1",
+  "/screens/search",
+  "/screens/search/results",
+  "/screens/providers/1",
+  "/screens/provider/onboarding",
 ];
 
 test("Yeria screen paths must not return HTTP 404", async () => {
