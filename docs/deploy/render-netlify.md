@@ -109,7 +109,7 @@ Optionnel : `SERVICE_ED25519_PUBLIC_KEY` (la console Yeria utilise surtout le PE
 |-------|--------|
 | **Name** | `liena-api` (ou autre) |
 | **Runtime** | Node |
-| **Build Command** | `npm install && npm run build:render` |
+| **Build Command** | `npm run build:render` (installe les devDeps pour `tsc`) |
 | **Start Command** | `npm run start --workspace @liena/api` |
 | **Health Check Path** | `/health` |
 | **Instance type** | Free ou paid (free = veille / cold start) |

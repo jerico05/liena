@@ -10,7 +10,7 @@ services:
     runtime: node
     plan: free
     branch: bacula
-    buildCommand: npm install && npm run build:render
+    buildCommand: npm run build:render
     startCommand: npm run start --workspace @liena/api
     healthCheckPath: /health
     autoDeploy: true
