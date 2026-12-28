@@ -18,7 +18,8 @@ import { browseTrailScreenAction } from "./modules/yeria/yeria-trail-action";
 import { rootYeriaNestedAction, rootYeriaSingleAction } from "./modules/yeria/yeria-root-actions";
 import { createYeriaRouter } from "./modules/yeria/yeria.routes";
 
-const ROOT_HOME_ACTIONS = ["browse", "search", "become-provider", "map"] as const;
+const ROOT_HOME_ACTIONS = ["browse", "search", "become-provider", "map", "my-requests"] as const;
+const ROOT_HOME_AUTH_ACTIONS = new Set<string>(["my-requests"]);
 const apiAssetsPath = path.resolve(__dirname, "../assets");
 
 const adminNoCache: express.RequestHandler = (_request, response, next) => {
@@ -71,9 +72,23 @@ export function createApp(options: { userAuthenticate?: RequestHandler } = {}) {
   for (const actionCode of ROOT_HOME_ACTIONS) {
     app.get(`/${actionCode}`, (request, response, next) => {
       (request.params as { actionCode: string }).actionCode = actionCode;
-      void yeriaActionController.homeScreenAction(request, response, next);
+      const run = () => void yeriaActionController.homeScreenAction(request, response, next);
+      if (ROOT_HOME_AUTH_ACTIONS.has(actionCode)) return userAuthenticate(request, response, run);
+      return run();
+    });
+    app.post(`/${actionCode}`, (request, response, next) => {
+      (request.params as { actionCode: string }).actionCode = actionCode;
+      const run = () => void yeriaActionController.homeScreenAction(request, response, next);
+      if (ROOT_HOME_AUTH_ACTIONS.has(actionCode)) return userAuthenticate(request, response, run);
+      return run();
     });
   }
+  app.get("/client/requests", userAuthenticate, (request, response, next) => {
+    void yeriaController.clientRequests(request, response, next);
+  });
+  app.post("/client/requests", userAuthenticate, (request, response, next) => {
+    void yeriaActionController.clientRequestsScreenAction(request, response, next);
+  });
   app.get("/browse/:actionCode", yeriaActionController.categoriesScreenAction);
   app.post("/browse/:actionCode", yeriaActionController.categoriesScreenAction);
   app.get("/browse/{*trail}", browseTrailScreenAction);

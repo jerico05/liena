@@ -206,6 +206,8 @@ const viewActionHandlers: Record<string, RequestHandler> = {
   "liena-provider-results": providerResultsScreenAction,
   "liena-provider-manage": providerManageScreenAction,
   "liena-provider-requests": providerRequestsScreenAction,
+  "liena-client-requests": clientRequestsScreenAction,
+  "liena-client-requests-empty": clientRequestsScreenAction,
 };
 
 function readViewId(params: { viewId?: string | string[] }): string {

@@ -29,6 +29,8 @@ const paths = [
   "/screens/providers/1",
   "/screens/provider/onboarding",
   "/screens/client/requests",
+  "/screens/home/my-requests",
+  "/my-requests",
 ];
 
 test("Yeria screen paths must not return HTTP 404", async () => {

@@ -18,6 +18,12 @@ export function createYeriaRouter(authenticateMiddleware: RequestHandler = authe
   const categoryId = attachResolvedCategoryId("categoryId");
 
   router.get("/home", controller.home);
+  const homeMyRequests: RequestHandler = (request, response, next) => {
+    (request.params as { actionCode: string }).actionCode = "my-requests";
+    return actionController.homeScreenAction(request, response, next);
+  };
+  router.get("/home/my-requests", authenticateMiddleware, homeMyRequests);
+  router.post("/home/my-requests", authenticateMiddleware, homeMyRequests);
   router.get("/home/:actionCode", actionController.homeScreenAction);
   router.post("/home/become-provider", authenticateMiddleware, ...controller.providerOnboardingSubmit);
   router.post("/home/search", controller.searchSubmit);

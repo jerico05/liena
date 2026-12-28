@@ -16,7 +16,4 @@
   status = 200
   force = true
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# Pas de routes front : une seule page (`/`). La navigation est gérée en mémoire dans `App.tsx`.

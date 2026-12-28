@@ -15,6 +15,7 @@ export function buildHomeView(): BaseView {
     })
     .addAction("my-requests", "Mes demandes", "Voir les demandes que tu as envoyées", ICONS.requests, false, {
       url: SCREENS.myRequests,
+      go: SCREENS.myRequests,
     })
     .addAction(
       "become-provider",
