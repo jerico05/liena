@@ -10,6 +10,7 @@ const BASE = (
   process.env.API_BASE ?? "https://adminliena.netlify.app/api/v1"
 ).replace(/\/$/, "");
 const ADMIN_ROOT = `${BASE}/admin`;
+const DEBUG = process.env.DEBUG_LOGIN === "1";
 
 function loadEnvFile() {
   const envPath = path.join(process.cwd(), ".env");
@@ -91,13 +92,15 @@ mergeCookies(loginRes);
 const loginJson = await loginRes.json().catch(() => ({}));
 ok("POST /admin/login → 200", loginRes.status === 200);
 ok("session username", loginJson?.data?.username === username);
+if (DEBUG) console.log("cookies après login:", [...jar.keys()].join(", "));
 
 const dashRes = await fetch(`${ADMIN_ROOT}/dashboard`, {
   headers: { Origin: ORIGIN, Cookie: cookieHeader() },
 });
 const dashJson = await dashRes.json().catch(() => ({}));
-ok("GET /admin/dashboard → 200 (session cookie)", dashRes.status === 200);
+ok(`GET /admin/dashboard → 200 (reçu ${dashRes.status})`, dashRes.status === 200);
 ok("dashboard summary", dashJson?.data?.summary != null);
+if (DEBUG && dashRes.status !== 200) console.log("dashboard body", dashJson);
 
 console.log(failed ? "\nÉchec validation login." : "\nLogin admin validé (API + cookies + CORS).");
 process.exit(failed);
