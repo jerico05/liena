@@ -67,7 +67,9 @@ export function AdminShell({
             aria-current={section === "dashboard" ? "page" : undefined}
             onClick={onOpenDashboard}
           >
-            <IconLayout className="sidebar-icon" />
+            <span className="sidebar-icon-wrap" aria-hidden="true">
+              <IconLayout className="sidebar-icon" />
+            </span>
             <span>Tableau de bord</span>
           </button>
           <button
@@ -76,7 +78,9 @@ export function AdminShell({
             aria-current={section === "validations" ? "page" : undefined}
             onClick={onOpenValidations}
           >
-            <IconClipboard className="sidebar-icon" />
+            <span className="sidebar-icon-wrap" aria-hidden="true">
+              <IconClipboard className="sidebar-icon" />
+            </span>
             <span>Validations</span>
             {pendingCount > 0 && <span className="sidebar-badge">{pendingCount}</span>}
           </button>
@@ -86,7 +90,9 @@ export function AdminShell({
             aria-current={section === "providers" ? "page" : undefined}
             onClick={onOpenProviders}
           >
-            <IconUsers className="sidebar-icon" />
+            <span className="sidebar-icon-wrap" aria-hidden="true">
+              <IconUsers className="sidebar-icon" />
+            </span>
             <span>Prestataires</span>
           </button>
         </nav>
@@ -97,7 +103,9 @@ export function AdminShell({
           onClick={handleLogout}
           disabled={isSubmitting}
         >
-          <IconLogout className="sidebar-icon" />
+          <span className="sidebar-icon-wrap" aria-hidden="true">
+            <IconLogout className="sidebar-icon" />
+          </span>
           <span>{isSubmitting ? "Déconnexion…" : "Déconnexion"}</span>
         </button>
       </aside>

@@ -3,28 +3,25 @@ import type { BaseView } from "@numerum-tech/yeriasdk";
 import { ICONS } from "../config/icons";
 import { SCREENS } from "../config/screens";
 import type { ProviderRequestItem } from "../types/catalog";
+import { REQUEST_STATUS_LABELS, buildNoRequestsView } from "./requests-shared";
 
-const STATUS_LABELS: Record<string, string> = {
-  SENT: "Envoyée",
-  ACCEPTED: "Acceptée",
-  DECLINED: "Refusée",
-  COMPLETED: "Terminée",
-};
-
-/** Demandes du client connecté — ActionListView. */
+/** Demandes envoyées par le client connecté. */
 export function buildClientRequestsView(requests: ProviderRequestItem[]): BaseView {
-  const view = YeriaUI.createActionListView("liena-client-requests", "Mes demandes").setIntro(
-    "Retrouve l’historique de tes demandes de service",
-  );
-
   if (requests.length === 0) {
-    return view.addAction("empty", "Aucune demande", "Tes demandes envoyées s’afficheront ici.", ICONS.empty, true, {
-      url: SCREENS.home,
+    return buildNoRequestsView({
+      viewId: "liena-client-requests-empty",
+      audience: "client",
+      backLabel: "Retour à l’accueil",
+      backUrl: SCREENS.home,
     });
   }
 
+  const view = YeriaUI.createActionListView("liena-client-requests", "Mes demandes").setIntro(
+    "Demandes que tu as envoyées aux prestataires",
+  );
+
   for (const request of requests) {
-    const status = STATUS_LABELS[request.status] ?? request.status;
+    const status = REQUEST_STATUS_LABELS[request.status] ?? request.status;
     const description = [status, request.zone ?? "Zone non précisée", request.description]
       .filter(Boolean)
       .join(" · ")

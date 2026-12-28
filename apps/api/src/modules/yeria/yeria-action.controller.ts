@@ -100,8 +100,9 @@ export const providerManageScreenAction: RequestHandler = async (request, respon
 export const clientRequestsScreenAction: RequestHandler = async (request, response, next) => {
   try {
     const code = readActionCode(request);
-    if (code === "empty") return controller.home(request, response, next);
-    throw new HttpError(404, "UNKNOWN_ACTION", `Action « mes demandes » inconnue : « ${code ?? ""} ».`);
+    if (!code || code === "empty") return controller.home(request, response, next);
+    if (code.startsWith("my-request-")) return controller.home(request, response, next);
+    throw new HttpError(404, "UNKNOWN_ACTION", `Action « mes demandes » inconnue : « ${code} ».`);
   } catch (error) {
     next(error);
   }

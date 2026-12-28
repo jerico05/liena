@@ -3,36 +3,37 @@ import type { BaseView } from "@numerum-tech/yeriasdk";
 import { ICONS } from "../config/icons";
 import { SCREENS } from "../config/screens";
 import type { ProviderRequestItem } from "../types/catalog";
+import { REQUEST_STATUS_LABELS, buildNoRequestsView } from "./requests-shared";
 
-/** Liste des demandes côté prestataire — ActionListView (complément écran 7). */
+/** Demandes reçues par le prestataire connecté. */
 export function buildProviderRequestsView(requests: ProviderRequestItem[]): BaseView {
-  const view = YeriaUI.createActionListView("liena-provider-requests", "Demandes reçues").setIntro(
-    "Traite les demandes qui te sont adressées",
-  );
-
   if (requests.length === 0) {
-    return view.addAction("empty", "Aucune demande", "Les nouvelles demandes s’afficheront ici.", ICONS.empty, true, {
-      url: SCREENS.providerManage,
+    return buildNoRequestsView({
+      viewId: "liena-provider-requests-empty",
+      audience: "provider",
+      backLabel: "Retour à la gestion",
+      backUrl: SCREENS.providerManage,
     });
   }
 
+  const view = YeriaUI.createActionListView("liena-provider-requests", "Mes demandes").setIntro(
+    "Demandes que les clients t’ont envoyées",
+  );
+
   for (const request of requests) {
+    const status = REQUEST_STATUS_LABELS[request.status] ?? request.status;
     const gps =
       request.locationLat && request.locationLon
         ? `GPS ${request.locationLat}, ${request.locationLon}`
         : null;
-    const description = [
-      request.status,
-      request.clientContact,
-      request.zone ?? "Zone non précisée",
-      gps,
-    ]
+    const description = [status, request.clientContact, request.zone ?? "Zone non précisée", gps]
       .filter(Boolean)
       .join(" · ")
       .slice(0, 240);
     view.addAction(`request-${request.id}`, `Demande #${request.id}`, description, ICONS.requestItem, false, {
-      url: SCREENS.home,
+      url: SCREENS.providerManage,
     });
   }
+
   return view;
 }

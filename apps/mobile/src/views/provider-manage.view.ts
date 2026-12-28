@@ -66,7 +66,7 @@ export function buildProviderManageView(context: ManageContext): BaseView {
 
   if (status === "APPROVED") {
     view
-      .addAction("requests", "Demandes reçues", `${context.requestCount ?? 0} demande(s)`, ICONS.requests, false, {
+      .addAction("requests", "Mes demandes", `${context.requestCount ?? 0} demande(s) reçue(s)`, ICONS.requests, false, {
         url: SCREENS.providerRequests,
       })
       .addAction("profile", "Mon profil", "Consulter les informations publiques", ICONS.profile, false, {

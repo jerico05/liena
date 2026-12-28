@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ApiError, apiRequest, isAbortError } from "../lib/api";
 import { formatDate, initials } from "../lib/format";
 import type {
@@ -7,7 +7,23 @@ import type {
   ProviderMediaRef,
 } from "../lib/types";
 import { ConfirmDialog } from "./ConfirmDialog";
-import { IconPin } from "./Icons";
+import {
+  IconArrowLeft,
+  IconBriefcase,
+  IconCalendar,
+  IconCategory,
+  IconCheck,
+  IconCoin,
+  IconGavel,
+  IconHistory,
+  IconId,
+  IconImage,
+  IconPhone,
+  IconPin,
+  IconTrash,
+  IconUser,
+  IconX,
+} from "./Icons";
 import { StatusBadge } from "./StatusBadge";
 
 type ProviderDetailProps = {
@@ -138,36 +154,54 @@ export function ProviderDetail({ providerId, onBack, onReviewed, onUnauthorized 
 
   return (
     <>
-      <button type="button" className="back-link detail-back" onClick={onBack}>← Retour</button>
+      <button type="button" className="page-back detail-back" onClick={onBack}>
+        <IconArrowLeft className="page-back-icon" aria-hidden="true" />
+        Retour aux prestataires
+      </button>
       {error && <p className="form-message form-error notice" role="alert">{error}</p>}
 
-      <section className="provider-hero panel">
+      <section className="provider-hero panel provider-hero--modern">
         <div className="provider-hero-main">
           <span className="provider-hero-avatar provider-hero-initials">
             {initials(provider.displayName)}
           </span>
           <div className="provider-hero-copy">
-            <p className="provider-hero-eyebrow">Profil professionnel</p>
+            <p className="provider-hero-eyebrow">Fiche prestataire</p>
             <h1>{provider.displayName}</h1>
-            <p className="provider-hero-subtitle">{provider.categoryLabel} · {provider.zone}</p>
+            <p className="provider-hero-subtitle">
+              <span className="provider-hero-chip">
+                <IconCategory className="provider-hero-chip-icon" aria-hidden="true" />
+                {provider.categoryLabel}
+              </span>
+              <span className="provider-hero-chip">
+                <IconPin className="provider-hero-chip-icon" aria-hidden="true" />
+                {provider.zone}
+              </span>
+            </p>
             <div className="provider-hero-badges">
               <StatusBadge status={provider.status} />
               {!provider.isActive && <span className="badge badge-suspended">Inactif</span>}
             </div>
           </div>
         </div>
-        <ul className="provider-stats" aria-label="Informations du profil">
+        <ul className="provider-stats provider-stats--modern" aria-label="Informations du profil">
           <li>
-            <span>Créé le</span>
-            <strong>{formatDate(provider.createdAt)}</strong>
+            <span className="provider-stat-icon" aria-hidden="true">
+              <IconCalendar />
+            </span>
+            <StatChunk label="Créé le" value={formatDate(provider.createdAt)} />
           </li>
           <li>
-            <span>Approuvé le</span>
-            <strong>{formatDate(provider.approvedAt)}</strong>
+            <span className="provider-stat-icon" aria-hidden="true">
+              <IconCheck />
+            </span>
+            <StatChunk label="Approuvé le" value={formatDate(provider.approvedAt)} />
           </li>
           <li>
-            <span>Tarif indicatif</span>
-            <strong>{provider.indicativePrice ?? "—"}</strong>
+            <span className="provider-stat-icon" aria-hidden="true">
+              <IconCoin />
+            </span>
+            <StatChunk label="Tarif indicatif" value={provider.indicativePrice ?? "—"} />
           </li>
         </ul>
       </section>
@@ -175,12 +209,12 @@ export function ProviderDetail({ providerId, onBack, onReviewed, onUnauthorized 
       <div className="provider-detail-grid">
         <div className="provider-detail-main">
           <section className="panel provider-section">
-            <header className="provider-section-head"><h2>Profil</h2></header>
-            <div className="info-grid">
-              <InfoItem label="Catégorie" value={provider.categoryLabel} />
-              <InfoItem label="Zone d’intervention" value={provider.zone} />
-              <InfoItem label="Contact" value={provider.contact} />
-              <InfoItem label="Identifiant Yeria" value={provider.yeriaSub} />
+            <SectionHead title="Profil" icon={<IconUser />} />
+            <div className="info-grid info-grid--cards">
+              <InfoItem icon={<IconCategory />} label="Catégorie" value={provider.categoryLabel} />
+              <InfoItem icon={<IconPin />} label="Zone d’intervention" value={provider.zone} />
+              <InfoItem icon={<IconPhone />} label="Contact" value={provider.contact} />
+              <InfoItem icon={<IconId />} label="Identifiant Yeria" value={provider.yeriaSub} />
             </div>
             <p className="provider-description">
               {provider.description.trim() || "Aucune présentation renseignée."}
@@ -188,15 +222,17 @@ export function ProviderDetail({ providerId, onBack, onReviewed, onUnauthorized 
           </section>
 
           <section className="panel provider-section">
-            <header className="provider-section-head"><h2>Services proposés</h2></header>
+            <SectionHead title="Services proposés" icon={<IconBriefcase />} />
             <p className="provider-description">{provider.services}</p>
           </section>
 
           <section className="panel provider-section">
-            <header className="provider-section-head"><h2>Localisation GPS</h2></header>
+            <SectionHead title="Localisation GPS" icon={<IconPin />} />
             {provider.locationLat && provider.locationLon ? (
-              <div className="location-highlight provider-inline-note">
-                <IconPin className="location-highlight-icon" aria-hidden="true" />
+              <div className="location-highlight location-highlight--modern provider-inline-note">
+                <span className="location-highlight-badge" aria-hidden="true">
+                  <IconPin className="location-highlight-icon" />
+                </span>
                 <div>
                   <strong>
                     {provider.locationLat}, {provider.locationLon}
@@ -207,21 +243,21 @@ export function ProviderDetail({ providerId, onBack, onReviewed, onUnauthorized 
                       : "Précision non renseignée"}
                   </span>
                   {mapsUrl && (
-                    <a className="text-link" href={mapsUrl} target="_blank" rel="noreferrer">
+                    <a className="text-link text-link--button" href={mapsUrl} target="_blank" rel="noreferrer">
                       Ouvrir dans Google Maps
                     </a>
                   )}
                 </div>
               </div>
             ) : (
-              <p className="empty-state panel-empty">Position non enregistrée.</p>
+              <EmptyPanel icon={<IconPin />} message="Position non enregistrée." />
             )}
           </section>
 
           <section className="panel provider-section">
-            <header className="provider-section-head"><h2>Photos</h2></header>
+            <SectionHead title="Photos" icon={<IconImage />} />
             {mediaRefs.length === 0 ? (
-              <p className="empty-state panel-empty">Aucune photo fournie.</p>
+              <EmptyPanel icon={<IconImage />} message="Aucune photo fournie." />
             ) : (
               <ul className="provider-media-grid">
                 {mediaRefs.map((reference, index) => (
@@ -236,18 +272,20 @@ export function ProviderDetail({ providerId, onBack, onReviewed, onUnauthorized 
           </section>
         </div>
 
-        <aside className="panel provider-decision">
-          <header className="provider-section-head"><h2>Décision</h2></header>
+        <aside className="panel provider-decision provider-decision--modern">
+          <SectionHead title="Décision" icon={<IconGavel />} variant="decision" />
           {canReview ? (
             <>
               <p className="provider-decision-text">
                 Cette candidature est en attente de modération.
               </p>
               <div className="provider-decision-actions">
-                <button type="button" className="success-button success-button-block" onClick={() => openDecision("VERIFY")}>
+                <button type="button" className="success-button success-button-block btn-with-icon" onClick={() => openDecision("VERIFY")}>
+                  <IconCheck className="btn-icon" aria-hidden="true" />
                   Approuver le profil
                 </button>
-                <button type="button" className="ghost-danger-button ghost-danger-button-block" onClick={() => openDecision("REJECT")}>
+                <button type="button" className="ghost-danger-button ghost-danger-button-block btn-with-icon" onClick={() => openDecision("REJECT")}>
+                  <IconX className="btn-icon" aria-hidden="true" />
                   Refuser la candidature
                 </button>
               </div>
@@ -265,13 +303,14 @@ export function ProviderDetail({ providerId, onBack, onReviewed, onUnauthorized 
                 <div className="provider-decision-actions">
                   <button
                     type="button"
-                    className="ghost-danger-button ghost-danger-button-block"
+                    className="ghost-danger-button ghost-danger-button-block btn-with-icon"
                     onClick={() => {
                       setDeleteReason("");
                       setDialogError("");
                       setDeleteOpen(true);
                     }}
                   >
+                    <IconTrash className="btn-icon" aria-hidden="true" />
                     Supprimer le profil
                   </button>
                 </div>
@@ -286,16 +325,19 @@ export function ProviderDetail({ providerId, onBack, onReviewed, onUnauthorized 
       </div>
 
       <section className="panel provider-section">
-        <header className="provider-section-head"><h2>Historique de modération</h2></header>
+        <SectionHead title="Historique de modération" icon={<IconHistory />} />
         {provider.moderationDecisions.length === 0 ? (
-          <p className="empty-state">Aucune décision enregistrée.</p>
+          <EmptyPanel icon={<IconHistory />} message="Aucune décision enregistrée." />
         ) : (
-          <ul className="address-cards">
+          <ul className="moderation-timeline">
             {provider.moderationDecisions.map((item) => (
-              <li key={item.id} className="address-card">
-                <strong>{decisionLabel(item.decision)}</strong>
-                <span>{formatDate(item.createdAt)} · {item.adminUsername}</span>
-                {item.reason && <span>{item.reason}</span>}
+              <li key={item.id} className="moderation-timeline-item">
+                <span className="moderation-timeline-dot" aria-hidden="true" />
+                <div className="moderation-timeline-body">
+                  <strong>{decisionLabel(item.decision)}</strong>
+                  <span>{formatDate(item.createdAt)} · {item.adminUsername}</span>
+                  {item.reason && <span>{item.reason}</span>}
+                </div>
               </li>
             ))}
           </ul>
@@ -402,11 +444,55 @@ function decisionLabel(decision: string): string {
   return labels[decision] ?? decision;
 }
 
-function InfoItem({ label, value }: { label: string; value: string }) {
+function SectionHead({
+  title,
+  icon,
+  variant,
+}: {
+  title: string;
+  icon: ReactNode;
+  variant?: "decision";
+}) {
   return (
-    <div className="info-item">
-      <span className="info-item-label">{label}</span>
-      <span className="info-item-value">{value || "—"}</span>
+    <header className={variant === "decision" ? "provider-section-head provider-section-head--decision" : "provider-section-head"}>
+      <span className="section-head-icon" aria-hidden="true">
+        {icon}
+      </span>
+      <h2>{title}</h2>
+    </header>
+  );
+}
+
+function EmptyPanel({ icon, message }: { icon: ReactNode; message: string }) {
+  return (
+    <div className="empty-state-card panel-empty">
+      <span className="empty-state-card-icon" aria-hidden="true">
+        {icon}
+      </span>
+      <p>{message}</p>
+    </div>
+  );
+}
+
+function StatChunk({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="provider-stat-copy">
+      <span>{label}</span>
+      <strong>{value}</strong>
+    </div>
+  );
+}
+
+function InfoItem({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
+  return (
+    <div className="info-item info-item--card">
+      <span className="info-item-icon" aria-hidden="true">
+        {icon}
+      </span>
+      <div className="info-item-copy">
+        <span className="info-item-label">{label}</span>
+        <span className="info-item-value">{value || "—"}</span>
+      </div>
     </div>
   );
 }
