@@ -172,7 +172,8 @@ export function ProviderBoard({
           <p className="empty-state panel-empty">Aucun prestataire ne correspond à votre recherche.</p>
         )}
         {result && result.data.length > 0 && (
-          <div className="table-scroll">
+          <div className="table-scroll" tabIndex={0}>
+            <p className="table-scroll-hint">Faites glisser horizontalement pour voir toutes les colonnes.</p>
             <table className="table-console">
               <caption className="sr-only">Liste des prestataires</caption>
               <thead>
@@ -181,7 +182,9 @@ export function ProviderBoard({
                   <th scope="col" className="hide-sm">Contact</th>
                   <th scope="col">Zone</th>
                   <th scope="col">Statut</th>
-                  <th scope="col"><span className="sr-only">Action</span></th>
+                  <th scope="col" className="col-actions">
+                    <span className="sr-only">Action</span>
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -207,7 +210,7 @@ export function ProviderBoard({
                       </span>
                     </td>
                     <td><StatusBadge status={provider.status} /></td>
-                    <td>
+                    <td className="col-actions">
                       <button type="button" className="icon-only-button" aria-label="Voir le dossier" onClick={() => onOpen(provider.id)}>
                         <IconEye />
                       </button>

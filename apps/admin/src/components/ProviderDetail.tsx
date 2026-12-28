@@ -221,7 +221,7 @@ export function ProviderDetail({ providerId, onBack, onReviewed, onUnauthorized 
           <section className="panel provider-section">
             <header className="provider-section-head"><h2>Photos</h2></header>
             {mediaRefs.length === 0 ? (
-              <p className="empty-state">Aucune photo fournie.</p>
+              <p className="empty-state panel-empty">Aucune photo fournie.</p>
             ) : (
               <ul className="provider-media-grid">
                 {mediaRefs.map((reference, index) => (

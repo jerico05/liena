@@ -32,6 +32,7 @@
     "db:migrate:dev": "prisma migrate dev",
     "db:migrate:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed",
+    "pretest": "npm run build:shared-schemas",
     "test": "npm run db:validate && npm run test:unit --workspace @liena/api",
     "test:unit": "npm run test:unit --workspace @liena/api",
     "test:db": "node scripts/test-database.mjs",

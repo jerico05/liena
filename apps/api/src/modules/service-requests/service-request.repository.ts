@@ -59,11 +59,31 @@ export function serializeServiceRequest(row: RequestRow) {
 }
 
 export async function hasEligibleProvider(providerProfileId: number) {
+  return findApprovedProvider(providerProfileId);
+}
+
+export async function findApprovedProvider(providerProfileId: number) {
   return prisma.providerProfile.findFirst({
     where: {
       id: providerProfileId,
       status: ProviderStatus.APPROVED,
       isActive: true,
+    },
+    select: { id: true, yeriaSub: true },
+  });
+}
+
+export async function findDuplicateSentRequest(
+  clientYeriaSub: string,
+  providerProfileId: number,
+  description: string,
+) {
+  return prisma.serviceRequest.findFirst({
+    where: {
+      clientYeriaSub,
+      providerProfileId,
+      description,
+      status: ServiceRequestStatus.SENT,
     },
     select: { id: true },
   });

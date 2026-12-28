@@ -13,6 +13,9 @@ export function buildHomeView(): BaseView {
     .addAction("search", "Rechercher", "Retrouver un service en fonction de ta situation", ICONS.search, false, {
       url: SCREENS.search,
     })
+    .addAction("my-requests", "Mes demandes", "Voir tes demandes envoyées aux prestataires", ICONS.requests, false, {
+      url: SCREENS.myRequests,
+    })
     .addAction(
       "become-provider",
       "Devenir prestataire",

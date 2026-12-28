@@ -6,8 +6,29 @@ import { requestCreateSchema } from "./service-request.validator";
 import { ServiceRequestStatus } from "@prisma/client";
 
 export async function createRequest(clientYeriaSub: string, input: RequestCreate) {
-  const provider = await repository.hasEligibleProvider(input.providerProfileId);
-  if (!provider) throw new HttpError(404, "PROVIDER_NOT_FOUND", "The provider does not exist or is not approved.");
+  const provider = await repository.findApprovedProvider(input.providerProfileId);
+  if (!provider) {
+    throw new HttpError(404, "PROVIDER_NOT_FOUND", "Ce prestataire est introuvable ou n’est pas encore approuvé.");
+  }
+  if (provider.yeriaSub === clientYeriaSub) {
+    throw new HttpError(
+      403,
+      "SELF_REQUEST_FORBIDDEN",
+      "Vous ne pouvez pas envoyer une demande à votre propre profil prestataire.",
+    );
+  }
+  const duplicate = await repository.findDuplicateSentRequest(
+    clientYeriaSub,
+    input.providerProfileId,
+    input.description,
+  );
+  if (duplicate) {
+    throw new HttpError(
+      409,
+      "DUPLICATE_REQUEST",
+      "Une demande identique est déjà en attente pour ce prestataire.",
+    );
+  }
   return repository.insertRequest(clientYeriaSub, input);
 }
 

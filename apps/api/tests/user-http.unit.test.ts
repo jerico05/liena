@@ -74,10 +74,34 @@ test("Yeria routes use the Jyoss schema and enforce identity ownership", async (
   replace(prisma.providerProfile, "findMany", async () => [publicProvider]);
   replace(prisma.providerProfile, "findFirst", async (args: any) => {
     if (args.where.yeriaSub) {
-      return args.where.yeriaSub === "provider-a" ? { id: providerId } : null;
+      return args.where.yeriaSub === "provider-a" ? { id: providerId, yeriaSub: "provider-a" } : null;
     }
     if (args.where.id !== providerId) return null;
+    if (args.select?.yeriaSub) return { id: providerId, yeriaSub: "provider-a" };
     return args.select?.category ? publicProvider : { id: providerId };
+  });
+  replace(prisma.serviceRequest, "findFirst", async (args: any) => {
+    if (args.where.id && args.where.providerProfileId !== undefined) {
+      return (
+        requests.find(
+          (item) =>
+            item.id === args.where.id &&
+            item.providerProfileId === args.where.providerProfileId &&
+            (!args.where.status || item.status === args.where.status),
+        ) ?? null
+      );
+    }
+    if (args.where.clientYeriaSub && args.where.description) {
+      const duplicate = requests.find(
+        (item) =>
+          item.clientYeriaSub === args.where.clientYeriaSub &&
+          item.providerProfileId === args.where.providerProfileId &&
+          item.description === args.where.description &&
+          item.status === "SENT",
+      );
+      return duplicate ? { id: duplicate.id } : null;
+    }
+    return null;
   });
   replace(prisma.providerProfile, "findUnique", async (args: any) => {
     const sub = args.where.yeriaSub;
@@ -109,14 +133,6 @@ test("Yeria routes use the Jyoss schema and enforce identity ownership", async (
     args.where.clientYeriaSub
       ? requests.filter((item) => item.clientYeriaSub === args.where.clientYeriaSub)
       : requests.filter((item) => item.providerProfileId === args.where.providerProfileId),
-  );
-  replace(prisma.serviceRequest, "findFirst", async (args: any) =>
-    requests.find(
-      (item) =>
-        item.id === args.where.id &&
-        item.providerProfileId === args.where.providerProfileId &&
-        (!args.where.status || item.status === args.where.status),
-    ) ?? null,
   );
   replace(prisma.serviceRequest, "update", async (args: any) => {
     const current = requests.find((item) => item.id === args.where.id);
@@ -219,6 +235,16 @@ test("Yeria routes use the Jyoss schema and enforce identity ownership", async (
     headers: { "Content-Type": "application/json", Authorization: "Bearer client-a" },
     body: JSON.stringify(requestBody),
   })).status, 201);
+  assert.equal((await fetch(`${baseUrl}/requests`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: "Bearer provider-a" },
+    body: JSON.stringify(requestBody),
+  })).status, 403);
+  assert.equal((await fetch(`${baseUrl}/requests`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: "Bearer client-a" },
+    body: JSON.stringify(requestBody),
+  })).status, 409);
   assert.equal((await fetch(`${baseUrl}/requests`, {
     headers: { Authorization: "Bearer client-a" },
   })).status, 200);

@@ -14,6 +14,7 @@ import {
   buildSearchFormView,
   buildServicesGridView,
   buildServiceRequestFormView,
+  buildClientRequestsView,
   SCREENS,
   withQuery,
   type PublicProviderDetail,
@@ -414,6 +415,22 @@ export async function providerStatusScreen(yeriaSub: string) {
     services: profile.services,
     categoryLabel: profile.category?.label ?? "Catégorie",
   });
+}
+
+export async function clientRequestsScreen(yeriaSub: string) {
+  const rows = await requestService.listMyRequests(yeriaSub);
+  return buildClientRequestsView(
+    rows.map((row) => ({
+      id: row.id,
+      description: row.description,
+      zone: row.zone,
+      clientContact: row.clientContact,
+      locationLat: row.locationLat,
+      locationLon: row.locationLon,
+      locationAccuracy: row.locationAccuracy,
+      status: row.status,
+    })),
+  );
 }
 
 export async function providerRequestsScreen(yeriaSub: string) {

@@ -51,7 +51,7 @@ export function AdminShell({
 
   return (
     <div className="console-layout">
-      <aside className="console-sidebar" aria-label="Menu latéral">
+      <aside className="console-sidebar" aria-label="Navigation de la console admin">
         <div className="sidebar-brand">
           <img className="brand-logo" src="/assets/liena-logo.png" alt="" />
           <div className="sidebar-brand-copy">

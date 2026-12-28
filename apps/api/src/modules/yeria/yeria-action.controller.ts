@@ -34,8 +34,10 @@ export const homeScreenAction: RequestHandler = async (request, response, next) 
         return controller.providerOnboarding(request, response, next);
       case "map":
         return controller.providersMap(request, response, next);
+      case "my-requests":
+        return controller.clientRequests(request, response, next);
       default:
-        throw new HttpError(404, "UNKNOWN_ACTION", `Unknown home action "${code}".`);
+        throw new HttpError(404, "UNKNOWN_ACTION", `Action d’accueil inconnue : « ${code} ».`);
     }
   } catch (error) {
     next(error);
@@ -90,6 +92,16 @@ export const providerManageScreenAction: RequestHandler = async (request, respon
       default:
         throw new HttpError(404, "UNKNOWN_ACTION", `Unknown manage action "${code}".`);
     }
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const clientRequestsScreenAction: RequestHandler = async (request, response, next) => {
+  try {
+    const code = readActionCode(request);
+    if (code === "empty") return controller.home(request, response, next);
+    throw new HttpError(404, "UNKNOWN_ACTION", `Action « mes demandes » inconnue : « ${code ?? ""} ».`);
   } catch (error) {
     next(error);
   }

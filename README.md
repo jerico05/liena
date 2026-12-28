@@ -17,14 +17,16 @@ Prérequis : Node.js 20.19+ et npm. Pour utiliser Neon, le dépôt doit être li
 
 ```powershell
 npm install
-Copy-Item .env.example .env
+Copy-Item .env.example .env    # à la racine (lu en premier) — ou apps/api/.env (prioritaire si les deux existent)
 neon checkout dev
 npm run db:generate
 npm run db:migrate:deploy
 npm run db:seed
 ```
 
-Variables séparées : **`apps/api/.env`** (base, Yeria, `ADMIN_USERNAME` / `ADMIN_PASSWORD`, CORS) et **`apps/admin/.env.local`** (`VITE_API_URL`). Voir [docs/deploy/env-par-site.md](./docs/deploy/env-par-site.md).
+Variables : **`.env` à la racine** (recommandé, `DATABASE_URL`, Yeria, admin) ou **`apps/api/.env`** (écrase les clés homonymes) ; **`apps/admin/.env.local`** pour `VITE_API_URL`. Voir [docs/deploy/env-par-site.md](./docs/deploy/env-par-site.md).
+
+**Développement sans Yeria** : avec `NODE_ENV=development`, définir `YERIA_DEV_AUTH_SUB=client-test` et envoyer `Authorization: Bearer dev` sur les routes protégées.
 
 Démarre l’API et l’admin dans deux terminaux :
 

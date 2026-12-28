@@ -16,6 +16,7 @@ export const SCREENS = {
   providerStatus: "/screens/provider/status",
   providerRequests: "/screens/provider/requests",
   providerSubmit: "/screens/provider/submit",
+  myRequests: "/screens/client/requests",
 } as const;
 
 export function withQuery(path: string, query: Record<string, string | number | undefined>): string {

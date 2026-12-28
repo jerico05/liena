@@ -196,6 +196,14 @@ export const providerRequests: RequestHandler = async (request, response, next) 
   }
 };
 
+export const clientRequests: RequestHandler = async (request, response, next) => {
+  try {
+    respondWithYeriaView(response, await screenService.clientRequestsScreen(yeriaIdentity(request)));
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const providerSubmit: RequestHandler = async (request, response, next) => {
   try {
     respondWithYeriaView(response, await screenService.providerSubmitScreen(yeriaIdentity(request)));

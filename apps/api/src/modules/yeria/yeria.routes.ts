@@ -122,6 +122,9 @@ export function createYeriaRouter(authenticateMiddleware: RequestHandler = authe
   router.get("/provider/requests/:actionCode", authenticateMiddleware, actionController.providerRequestsScreenAction);
   router.post("/provider/requests", authenticateMiddleware, actionController.providerRequestsScreenAction);
   router.get("/provider/submit", authenticateMiddleware, controller.providerSubmit);
+  router.get("/client/requests", authenticateMiddleware, controller.clientRequests);
+  router.get("/client/requests/:actionCode", authenticateMiddleware, actionController.clientRequestsScreenAction);
+  router.post("/client/requests", authenticateMiddleware, actionController.clientRequestsScreenAction);
 
   return router;
 }

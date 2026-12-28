@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ApiError, apiRequest, isAbortError } from "../lib/api";
 import { formatDate, initials } from "../lib/format";
 import type { DashboardResponse, ProviderSummary, StatusFilter } from "../lib/types";
-import { IconClipboard, IconEye, IconPin, IconUsers } from "./Icons";
+import { IconCheck, IconClipboard, IconEye, IconPin, IconUsers, IconX } from "./Icons";
 import { KpiGrid } from "./KpiGrid";
 import { PageHeader } from "./PageHeader";
 import { StatusBadge } from "./StatusBadge";
@@ -63,7 +63,7 @@ export function DashboardHome({
   return (
     <>
       <PageHeader
-        title="Supervision & vetting"
+        title="Supervision et vérification"
         description="Suivez les inscriptions prestataires et traitez les dossiers en attente."
         actions={
           summary.PENDING > 0 ? (
@@ -150,15 +150,18 @@ export function DashboardHome({
             <p className="empty-state panel-empty">Aucune demande en attente pour le moment.</p>
           )}
           {data && data.queue.length > 0 && (
-            <div className="table-scroll">
-              <table className="table-console">
+            <div className="table-scroll" tabIndex={0}>
+              <p className="table-scroll-hint">Faites glisser horizontalement pour voir toutes les colonnes.</p>
+              <table className="table-console table-console--queue">
                 <caption className="sr-only">File de validation</caption>
                 <thead>
                   <tr>
                     <th scope="col">Professionnel</th>
                     <th scope="col">Zone d’intervention</th>
                     <th scope="col">Statut</th>
-                    <th scope="col">Actions</th>
+                    <th scope="col" className="col-actions">
+                      Actions
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -183,26 +186,31 @@ export function DashboardHome({
                       <td>
                         <StatusBadge status={provider.status} />
                       </td>
-                      <td>
-                        <div className="row-actions">
+                      <td className="col-actions">
+                        <div className="row-actions row-actions--compact">
                           <button
                             type="button"
-                            className="success-button"
+                            className="icon-only-button icon-only-button--success"
+                            aria-label="Valider"
+                            title="Valider"
                             onClick={() => onOpenProvider(provider.id)}
                           >
-                            Valider
+                            <IconCheck />
                           </button>
                           <button
                             type="button"
-                            className="ghost-danger-button"
+                            className="icon-only-button icon-only-button--danger"
+                            aria-label="Refuser"
+                            title="Refuser"
                             onClick={() => onOpenProvider(provider.id)}
                           >
-                            Refuser
+                            <IconX />
                           </button>
                           <button
                             type="button"
                             className="icon-only-button"
                             aria-label="Voir le dossier"
+                            title="Voir le dossier"
                             onClick={() => onOpenProvider(provider.id)}
                           >
                             <IconEye />

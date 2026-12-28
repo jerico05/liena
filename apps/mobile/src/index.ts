@@ -1,6 +1,7 @@
 export { SCREENS, withQuery } from "./config/screens";
 export type { CategoryItem, PublicProviderCard, PublicProviderDetail, SelectOption } from "./types/catalog";
 export { buildHomeView } from "./views/home.view";
+export { buildClientRequestsView } from "./views/client-requests.view";
 export { buildCategoriesGridView } from "./views/categories-grid.view";
 export { buildEmptyCatalogView, buildNoProvidersForTradeView } from "./views/empty-catalog.view";
 export { buildServicesGridView } from "./views/services-grid.view";
